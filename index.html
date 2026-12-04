@@ -347,45 +347,23 @@ button:active{transform:scale(.93)}
 .toast{position:fixed;z-index:30;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-80px);background:#1A2770;border:1px solid #5B8DEF;color:var(--text);padding:10px 16px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .4s var(--spring);max-width:calc(100% - 32px);pointer-events:none}
 .toast.show{transform:translate(-50%,0)}
 
-/* the hustle */
-.h-earn{padding:6px 6px 14px}
-.he-big{font-family:var(--display);font-weight:800;font-size:44px;line-height:1.1;padding:4px 12px 0;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
-.he-big.bump{animation:bump .6s var(--spring)}
-.he-unit{font-size:20px}
-.he-bar{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.08);margin:28px 12px 6px}
-.he-bar i{display:block;height:100%;border-radius:99px;background:var(--grad);width:0;transition:width .8s var(--spring);box-shadow:0 0 14px rgba(62,111,230,.6)}
-.he-mark{position:absolute;top:-4px;width:2px;height:20px;background:rgba(255,255,255,.35)}
-.he-mark b{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;color:var(--muted)}
-.he-foot{display:flex;justify-content:space-between;padding:10px 12px 0}
-.h-dots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 12px 12px}
-.h-dots i{height:12px;border-radius:99px;background:rgba(255,255,255,.08);transition:background .4s}
-.h-dots i.on{background:var(--grad);box-shadow:0 0 12px rgba(62,111,230,.5)}
-.h-dots i.pop{animation:bump .5s var(--spring)}
-.h-copy{display:grid;gap:8px;padding:0 6px 6px}
-.h-pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:6px}
-.hp{border-radius:12px;padding:8px 4px;text-align:center;background:rgba(255,255,255,.05);border:1px solid var(--line)}
-.hp b{display:block;font-family:var(--display);font-size:18px;font-weight:800;color:var(--hc)}
-.hp span{font-size:11px;font-weight:800;color:var(--muted)}
-.h-add{flex-wrap:wrap}
-.h-add input{flex:1 1 100%}
-.h-add select{flex:1 1 auto}
-.h-add select{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:0 10px;color:var(--text);font:inherit;font-weight:700;color-scheme:dark;min-height:46px}
-.h-leads .item,.h-follow .item{flex-wrap:wrap;cursor:pointer}
-.hl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.hl-name{font-weight:800;overflow-wrap:anywhere}
-.hl-meta{font-size:12.5px;color:var(--muted);font-weight:600}
-.st{flex:none;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--hc) 55%,transparent);background:color-mix(in srgb,var(--hc) 14%,transparent);color:var(--hc)}
-.st.bump{animation:bump .5s var(--spring)}
-.hl-due{flex:none;font-size:11px;font-weight:800;color:var(--gold);padding:3px 8px;border-radius:999px;background:rgba(255,194,61,.12);border:1px solid rgba(255,194,61,.45)}
-.hl-edit{flex-basis:100%;display:flex;flex-direction:column;gap:10px;padding:12px 0 4px;cursor:default;animation:rowIn .35s var(--spring)}
-.hl-steps{display:flex;flex-wrap:wrap;gap:6px}
-.hl-steps button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);border-radius:999px;padding:7px 11px;font-weight:800;font-size:13px}
-.hl-steps button.on{background:color-mix(in srgb,var(--hc) 22%,transparent);border-color:var(--hc);color:var(--text)}
-.hl-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.hl-row input{flex:1;min-width:110px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none;font-weight:700}
-.hl-row input:focus{border-color:var(--cyan)}
-.hl-del{background:none;border:1px solid rgba(255,92,119,.4);color:var(--bad);border-radius:11px;height:38px;padding:0 12px;font-weight:800;font-size:13px}
-.h-empty{padding:14px 12px;color:var(--muted);font-size:14px;font-weight:600}
+/* the hustle: road to summer */
+.rs-promise{padding:6px 6px 14px}
+.rs-line{padding:4px 12px 0;font-size:15px;font-weight:700;line-height:1.5}
+.rs-bar{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.08);margin:16px 12px 6px}
+.rs-bar i{display:block;height:100%;border-radius:99px;background:var(--grad);width:0;transition:width .8s var(--spring);box-shadow:0 0 14px rgba(62,111,230,.6)}
+.rs-foot{display:flex;justify-content:space-between;padding:6px 12px 0}
+.rs-month{transition:box-shadow .3s,border-color .3s}
+.rs-month.now{border-color:#5B8DEF;box-shadow:0 0 0 1px #5B8DEF,0 10px 30px rgba(43,84,196,.35)}
+.rs-month.past:not(.full){opacity:.8}
+.rs-tag{display:inline-block;margin-left:8px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#062B1E;background:var(--gold);border-radius:999px;padding:3px 8px;vertical-align:middle}
+.rs-month .count.full{color:#062B1E;background:var(--good)}
+.rs-money{font-family:var(--display);font-weight:800;font-size:13px;color:var(--gold);white-space:nowrap;flex:none}
+.rs-month .item{cursor:pointer}
+.rs-note{padding:2px 12px 12px;font-size:13px;color:var(--muted);font-weight:600;line-height:1.5}
+.rs-tips{list-style:none;margin:0;padding:0 12px 12px;display:flex;flex-direction:column;gap:10px}
+.rs-tips li{font-size:14px;font-weight:600;line-height:1.5;color:var(--muted)}
+.rs-tips b{color:var(--text)}
 
 /* workout */
 .wo-tag{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9CC4FF;margin-bottom:4px}
@@ -398,9 +376,6 @@ button:active{transform:scale(.93)}
 .wo-name{font-weight:800}
 .wo-how{font-size:13px;color:var(--muted);font-weight:600}
 .wo-reps{font-size:13px;font-weight:800;color:#B9D5FF;white-space:nowrap;flex:none}
-.yt{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:#fff;text-decoration:none;background:#C4302B;border-radius:999px;padding:6px 10px;transition:transform .18s var(--spring)}
-.yt:active{transform:scale(.92)}
-.wo-warm .yt{margin-left:6px;vertical-align:middle}
 .wo-rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px 8px}
 .wo-rounds button{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--muted);border-radius:14px;padding:12px 0;font-weight:800;font-size:14px}
 .wo-rounds button.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(43,84,196,.45)}
@@ -650,52 +625,34 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     </div>
   </section>
 
-  <!-- THE HUSTLE -->
+  <!-- THE HUSTLE: ROAD TO SUMMER -->
   <section class="view" id="view-hustle" aria-labelledby="hTitle" hidden>
     <div class="stack">
       <div class="top">
         <div>
-          <div class="date">KA Designs</div>
-          <h1 id="hTitle">The <span class="gtext">Hustle</span></h1>
+          <div class="date">Core Casuals · Origin</div>
+          <h1 id="hTitle">Road to <span class="gtext">Summer</span></h1>
         </div>
-        <div class="fstat num" id="hEarnChip">SAR 0</div>
+        <div class="fstat num" id="rsChip">0%</div>
       </div>
 
-      <div class="card h-earn">
-        <div class="card-head"><h2>Earnings</h2><span class="count num" id="hPaidCount">0 paid</span></div>
-        <div class="he-big num"><span id="hEarned">0</span> <span class="he-unit">SAR</span></div>
-        <div class="he-bar"><i id="hEarnBar"></i><span class="he-mark" style="left:50%"><b>500</b></span></div>
-        <div class="he-foot"><span id="hEarnNote" class="lk-note">First goal: 500 SAR, then 1000.</span><span class="lk-note num">1000</span></div>
+      <div class="card rs-promise">
+        <div class="card-head"><h2>The promise</h2><span class="count num" id="rsCount">0/0</span></div>
+        <div class="rs-line">By summer: money doubled and Core Casuals launch-ready. To prove it's possible.</div>
+        <div class="rs-bar"><i id="rsBar"></i></div>
+        <div class="rs-foot"><span class="lk-note" id="rsNote">One month at a time.</span><span class="lk-note num">~5,500 SAR</span></div>
       </div>
+
+      <div id="rsMonths"></div>
 
       <div class="card">
-        <div class="card-head"><h2>Today's outreach</h2><span class="count num" id="hDmCount">0/3 DMs</span></div>
-        <div class="h-dots" id="hDots"></div>
-        <div class="h-copy">
-          <button type="button" class="copyreply" data-act="hCopy" data-lang="en">📋 Copy DM in English</button>
-          <button type="button" class="copyreply" data-act="hCopy" data-lang="ar" dir="rtl">📋 نسخ الرسالة بالعربي</button>
-        </div>
-        <div class="lk-note" style="padding:4px 12px 12px">Attach a redesign of one of their posts. 3 DMs on outreach days is plenty.</div>
-      </div>
-
-      <div class="card" id="hFollowCard" hidden>
-        <div class="card-head"><h2>Follow up today</h2><span class="count num" id="hFollowCount"></span></div>
-        <ul class="list" id="hFollowList"></ul>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><h2>Pipeline</h2><span class="count num" id="hLeadCount"></span></div>
-        <div class="h-pipe" id="hPipe"></div>
-        <form class="add h-add" id="hAdd">
-          <label for="hName" style="position:absolute;left:-9999px">Business name</label>
-          <input id="hName" placeholder="Business you DMed…" autocomplete="off" maxlength="40">
-          <label for="hKind" style="position:absolute;left:-9999px">Type</label>
-          <select id="hKind">
-            <option>Café</option><option>Restaurant</option><option>Perfume</option><option>Clothing</option><option>Gym</option><option>Beauty</option><option>YouTuber</option><option>Other</option>
-          </select>
-          <button type="submit">Log DM</button>
-        </form>
-        <ul class="list h-leads" id="hLeads"></ul>
+        <div class="card-head"><h2>How to make it work</h2></div>
+        <ul class="rs-tips">
+          <li><b>Weekly checklist, done by Friday.</b> Not a strict daily plan.</li>
+          <li><b>Monthly clients are the key.</b> 3–4 cafés paying 300–450 a month gets you there.</li>
+          <li><b>Websites are a bonus.</b> One website at 350 SAR is a full month of posts for one client.</li>
+          <li><b>Fall behind? Shift the dates, don't quit.</b> July instead of June is still a win.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -746,7 +703,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
 
       <div class="card" id="woCard">
         <div class="card-head"><div><h2>20-min workout</h2><div class="when">Upper body + core</div></div><span class="count num" id="woCount">0/3 rounds</span></div>
-        <div class="wo-warm"><span class="wo-tag">Warm-up · 2 min</span>Arm circles, shoulder rolls and torso twists (30 s each), then 10 wall push-ups <a class="yt" href="https://www.youtube.com/watch?v=lIRpibTFB9I" target="_blank" rel="noopener" aria-label="Wall push-up tutorial on YouTube">▶ Watch</a></div>
+        <div class="wo-warm"><span class="wo-tag">Warm-up · 2 min</span>Arm circles, shoulder rolls and torso twists (30 s each), then 10 wall push-ups</div>
         <div class="wo-tag" style="margin:4px 12px 2px">Circuit · 3 rounds · 60 s rest between rounds</div>
         <ol class="wo-list" id="woList"></ol>
         <div class="wo-rounds" id="woRounds"></div>
@@ -785,7 +742,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     </div>
   </section>
 
-  <p class="foot">KA Daily <span class="demo-tag">v2.1</span> · <button type="button" id="resetBtn">Reset everything</button></p>
+  <p class="foot">KA Daily <span class="demo-tag">v2.2</span> · <button type="button" id="resetBtn">Reset everything</button></p>
 </main>
 
 <nav class="nav" aria-label="Sections">
@@ -830,7 +787,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
   // Each category's pool is shuffled once and walked one step per day, so the same
   // weekday gets different wins from week to week. No pool length is a multiple of 7.
   var W=function(t,tag){ return {t:t,tag:tag||''}; };
-  var WORKOUT_W=W('20-min workout (Routines tab)','workout'), STRETCH_W=W('10-min stretch','stretch'), DM_W=W('Send 3 outreach DMs (The Hustle)','dm'), LIGHTS_W=W('Lights out by 9:30','sleep');
+  var WORKOUT_W=W('20-min workout (Routines tab)','workout'), STRETCH_W=W('10-min stretch','stretch'), DM_W=W('Send 3 outreach DMs','dm'), LIGHTS_W=W('Lights out by 9:30','sleep');
   var POOLS={
     learn:{label:'Learn',ico:'📚',items:[
       'Read 10 pages of any book','Learn one new Canva trick and try it','Watch a 10-min video on branding, then explain it out loud',
@@ -1003,7 +960,8 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
   if(S.kaizen==null) S.kaizen=false;
   if(S.scroll==null) S.scroll=0;
   if(!S.unl) S.unl={};
-  if(!S.hustle) S.hustle={leads:[],dm:{date:'',n:0},goal:1000};
+  if(!S.plan) S.plan={done:{}};
+  delete S.hustle;
   if(S.winsVer!==3 && S.date===todayKey){
     S.tasks=freshWins().concat(S.tasks.filter(function(t){return !t.win}));
     S.countedToday=false;
@@ -1151,13 +1109,13 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
   }
 
   var WORKOUT=[
-    ['Push-ups','Hands on a table or wall if too hard','8–12','https://www.youtube.com/watch?v=WDIpL0pjun0'],
-    ['Chair dips','Knees bent, feet close to the chair','8–12','https://www.youtube.com/watch?v=AWz_7B1cch0'],
-    ['Backpack rows','Books in a bag, one hand on a table','10–12 / arm','https://www.youtube.com/watch?v=puaKVJOY8eg'],
-    ['Backpack shoulder press','Seated, push the bag overhead','10–12','https://www.youtube.com/watch?v=3jUZS3QVzyY'],
-    ['Plank','On forearms, body straight','20–40 s','https://www.youtube.com/watch?v=Gg1Hh99hHa0'],
-    ['Dead bugs','Arms only if your leg hurts','10 / side','https://www.youtube.com/watch?v=bxn9FBrt4-A'],
-    ['Crunches','Slow, hands light on your head','12–15','https://www.youtube.com/watch?v=2R93PU2IM-Y']
+    ['Push-ups','Hands on a table or wall if too hard','8–12'],
+    ['Chair dips','Knees bent, feet close to the chair','8–12'],
+    ['Backpack rows','Books in a bag, one hand on a table','10–12 / arm'],
+    ['Backpack shoulder press','Seated, push the bag overhead','10–12'],
+    ['Plank','On forearms, body straight','20–40 s'],
+    ['Dead bugs','Arms only if your leg hurts','10 / side'],
+    ['Crunches','Slow, hands light on your head','12–15']
   ];
   function renderWorkout(fx){
     if(!$('woList')) return;
@@ -1165,7 +1123,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     if(!S.workout || S.workout.date!==todayKey) S.workout={date:todayKey,rounds:[false,false,false]};
     $('woList').innerHTML=WORKOUT.map(function(w,i){
       return '<li style="--c:'+COLORS[i%COLORS.length]+'"><div class="wo-main"><span class="wo-name">'+esc(w[0])+'</span><span class="wo-how">'+esc(w[1])+'</span></div>'+
-        '<span class="wo-reps num">'+esc(w[2])+'</span><a class="yt" href="'+w[3]+'" target="_blank" rel="noopener" aria-label="'+esc(w[0])+' tutorial on YouTube">▶</a></li>';
+        '<span class="wo-reps num">'+esc(w[2])+'</span></li>';
     }).join('');
     var r=S.workout.rounds, n=r.filter(Boolean).length;
     $('woCount').textContent=n+'/3 rounds';
@@ -1443,7 +1401,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
   }
   addHandler('addTask','taskInput',function(v){ var t={id:uid(),text:v,done:false,c:nextColor()}; S.tasks.push(t); save(); renderToday({added:t.id, enterCard:true}); });
   addHandler('addRule','ruleInput',function(v){ var r={id:uid(),text:v,state:''}; S.rules.push(r); save(); renderRoutines({added:r.id}); });
-  $('resetBtn').addEventListener('click',function(){ var b=$('resetBtn'); if(!b.dataset.armed){ b.dataset.armed='1'; b.textContent='Tap again to erase everything'; setTimeout(function(){ delete b.dataset.armed; b.textContent='Reset everything'; },3000); return; } delete b.dataset.armed; b.textContent='Reset everything'; S=defaults(); S.focus=fDefaults(); F=S.focus; S.sleep={}; S.wakeTarget='04:50'; S.scroll=0; S.unl={}; S.hustle={leads:[],dm:{date:'',n:0},goal:1000}; save(); shownPct=null; applyMood(); renderToday({enterCard:true, force:true}); renderRoutines(); renderFocus(); renderHustle(); });
+  $('resetBtn').addEventListener('click',function(){ var b=$('resetBtn'); if(!b.dataset.armed){ b.dataset.armed='1'; b.textContent='Tap again to erase everything'; setTimeout(function(){ delete b.dataset.armed; b.textContent='Reset everything'; },3000); return; } delete b.dataset.armed; b.textContent='Reset everything'; S=defaults(); S.focus=fDefaults(); F=S.focus; S.sleep={}; S.wakeTarget='04:50'; S.scroll=0; S.unl={}; S.plan={done:{}}; save(); shownPct=null; applyMood(); renderToday({enterCard:true, force:true}); renderRoutines(); renderFocus(); renderHustle(); });
 
   /* ---------- focus timer ---------- */
   var FPRE={focus:[15,25,45,60],'break':[5,10,15,20]};
@@ -1599,112 +1557,77 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
   });
   document.addEventListener('visibilitychange',function(){ if(!document.hidden && F.running){ if(fLeft()<=0) fComplete(true); else renderDial(); } });
 
-  /* ---------- the hustle ---------- */
-  var H_STEPS=[['dm',"DM'd",'#7DB4FF'],['replied','Replied','#9CC4FF'],['talking','Talking','#B9D5FF'],['won','Won','#FFC23D'],['paid','Paid','#48D7A4']];
-  var H_COL={dm:'#7DB4FF',replied:'#9CC4FF',talking:'#B9D5FF',won:'#FFC23D',paid:'#48D7A4',lost:'#FF5C77'};
-  var H_NAME={dm:"DM'd",replied:'Replied',talking:'Talking',won:'Won',paid:'Paid',lost:'Lost'};
-  var H_DM={
-    en:"Hi! I love your page. I redesigned one of your posts to show you what’s possible, no strings attached. If you like it, I make posts and reels for businesses 🎨 – KA Designs",
-    ar:"السلام عليكم! عجبني حسابكم وسويت تصميم تجريبي لأحد منشوراتكم. إذا عجبكم، أصمم بوستات وريلز للمشاريع 🎨 – KA Designs"
-  };
-  var hOpen=null, hShownEarn=null;
-  function hDays(key){ if(!key) return 0; var p=key.split('-'), d=new Date(+p[0],+p[1]-1,+p[2]), t=new Date(now.getFullYear(),now.getMonth(),now.getDate()); return Math.round((t-d)/86400000); }
-  function hDmToday(){ var d=S.hustle.dm; return d.date===todayKey?d.n:0; }
-  function hAddDm(){
-    var d=S.hustle.dm; if(d.date!==todayKey){ d.date=todayKey; d.n=0; } d.n++;
-    if(d.n===3){
-      var w=S.tasks.filter(function(t){return t.win&&t.tag==='dm'})[0];
-      setTimeout(function(){ rain(); toast(w&&!w.done?'3 DMs sent. Build win ticked ✓':'3 DMs sent. Nice work 🔥'); },300);
-      if(w && !w.done){ w.done=true; renderToday({enterCard:true}); }
-    }
-  }
-  function hDue(l){ return (l.status==='dm' || l.status==='replied') && hDays(l.dmDate)>=3; }
-  function hEarned(){ return S.hustle.leads.reduce(function(a,l){ return a+(l.status==='paid'?(+l.price||0):0); },0); }
-  function hLeadRow(l, extra){
-    var due=hDue(l), d=hDays(l.dmDate);
-    var meta=esc(l.kind)+' · '+(d===0?'DMed today':d===1?'DMed yesterday':'DMed '+d+' days ago')+(l.price?' · '+l.price+' SAR':'');
-    var html='<li class="item" data-act="hToggle" data-id="'+l.id+'"><div class="hl-main"><span class="hl-name">'+esc(l.name)+'</span><span class="hl-meta num">'+meta+'</span></div>'+
-      (due?'<span class="hl-due">Follow up</span>':'')+
-      '<span class="st'+(extra&&extra.bump===l.id?' bump':'')+'" style="--hc:'+H_COL[l.status]+'">'+H_NAME[l.status]+'</span>';
-    if(hOpen===l.id){
-      html+='<div class="hl-edit" data-stop="1"><div class="hl-steps">'+
-        H_STEPS.map(function(s){ return '<button type="button" class="'+(l.status===s[0]?'on':'')+'" style="--hc:'+s[2]+'" data-act="hStatus" data-id="'+l.id+'" data-s="'+s[0]+'">'+s[1]+'</button>'; }).join('')+
-        '<button type="button" class="'+(l.status==='lost'?'on':'')+'" style="--hc:#FF5C77" data-act="hStatus" data-id="'+l.id+'" data-s="lost">Lost</button></div>'+
-        '<div class="hl-row"><label for="hp-'+l.id+'" style="position:absolute;left:-9999px">Price in SAR</label><input id="hp-'+l.id+'" type="number" inputmode="numeric" min="0" placeholder="Price (SAR)" value="'+(l.price||'')+'" data-price="'+l.id+'">'+
-        ((l.status==='dm'||l.status==='replied')?'<button type="button" class="mini-btn" data-act="hFollow" data-id="'+l.id+'">↻ Followed up</button>':'')+
-        '<button type="button" class="hl-del" data-act="hDel" data-id="'+l.id+'">Delete</button></div></div>';
-    }
-    return html+'</li>';
+  /* ---------- the hustle: road to summer ---------- */
+  var RS=[
+    {id:'dec',y:2026,m:11,name:'December',money:'300 SAR',total:'',goals:[
+      ['d1','Earn 300 SAR: land your first paying client'],
+      ['d2','Fix the hoodie set: navy Origin logo + "Style That Stays" back'],
+      ['d3','Give the short set the same detail treatment'],
+      ['d4','Send the final images to your friend for the tech packs']]},
+    {id:'jan',y:2027,m:0,name:'January',money:'+600 SAR',total:'~900 total',goals:[
+      ['j1','Get 2 regular monthly clients'],
+      ['j2','Claim the Core Casuals Instagram handle'],
+      ['j3','List 5 manufacturers (research only)'],
+      ['j4','Get the tech packs back']]},
+    {id:'feb',y:2027,m:1,name:'February',money:'+900 SAR',total:'~1,800 total',goals:[
+      ['f1','Raise your prices after 3 good reviews'],
+      ['f2','Ask manufacturers for quotes'],
+      ['f3','Update the budget with real prices']],note:'Quotes cost nothing and commit you to nothing. Waiting for the full amount moves the launch to around August.'},
+    {id:'mar',y:2027,m:2,name:'March',money:'+1,200 SAR',total:'~3,000 total',goals:[
+      ['m1','Order samples (~800 SAR)'],
+      ['m2','Review the quality and fix anything that\'s off']]},
+    {id:'apr',y:2027,m:3,name:'April',money:'+1,500 SAR',total:'~4,500 total',goals:[
+      ['a1','Approve the samples and place the production order'],
+      ['a2','Start Instagram teasers'],
+      ['a3','Set up the store on Salla or Zid']],note:'Production takes 4–8 weeks, so the order goes in by late April.'},
+    {id:'may',y:2027,m:4,name:'May',money:'+1,500 SAR',total:'~6,000 total',goals:[
+      ['y1','Production done'],
+      ['y2','Post hype content'],
+      ['y3','Launch the sign-up page'],
+      ['y4','Shoot real photos as soon as the stock arrives']]},
+    {id:'jun',y:2027,m:5,name:'June',money:'Keep clients going',total:'',goals:[
+      ['u1','Keep your clients going'],
+      ['u2','Launch-ready by the start of summer 🚀']]}
+  ];
+  function rsNowIdx(){
+    var k=now.getFullYear()*12+now.getMonth();
+    for(var i=0;i<RS.length;i++){ if(RS[i].y*12+RS[i].m===k) return i; }
+    return k<RS[0].y*12+RS[0].m?0:RS.length-1;
   }
   function renderHustle(fx){
-    if(!$('view-hustle')) return;
+    if(!$('rsMonths')) return;
     fx=fx||{};
-    var H=S.hustle, earned=hEarned(), goal=H.goal||1000;
-    var el=$('hEarned');
-    if(hShownEarn==null || REDUCED || hShownEarn===earned){ el.textContent=earned; }
-    else { var from=hShownEarn, t0=performance.now(); (function step(t){ var k=Math.min(1,(t-t0)/700), e=1-Math.pow(1-k,3); el.textContent=Math.round(from+(earned-from)*e); if(k<1) requestAnimationFrame(step); })(t0); pop(el.parentNode); }
-    hShownEarn=earned;
-    $('hEarnChip').textContent='SAR '+earned;
-    $('hEarnBar').style.width=Math.min(100,earned/goal*100)+'%';
-    var paid=H.leads.filter(function(l){return l.status==='paid'}).length;
-    $('hPaidCount').textContent=paid+' paid';
-    $('hEarnNote').textContent= earned>=goal?'1000 SAR reached. New goal time.':earned>=500?'500 hit! '+(goal-earned)+' SAR to 1000.':(500-earned)+' SAR to your first 500.';
-
-    var n=hDmToday();
-    $('hDmCount').textContent=Math.min(n,99)+'/3 DMs';
-    $('hDots').innerHTML=[0,1,2].map(function(i){ return '<i class="'+(i<n?'on':'')+(fx.dot===i?' pop':'')+'"></i>'; }).join('');
-
-    var due=H.leads.filter(hDue);
-    $('hFollowCard').hidden=!due.length;
-    $('hFollowCount').textContent=due.length;
-    $('hFollowList').innerHTML=due.map(function(l){ return '<li class="item"><div class="hl-main"><span class="hl-name">'+esc(l.name)+'</span><span class="hl-meta num">No reply for '+hDays(l.dmDate)+' days. Send a short follow-up.</span></div><button type="button" class="mini-btn" data-act="hFollow" data-id="'+l.id+'">↻ Done</button></li>'; }).join('');
-
-    var counts={}; H.leads.forEach(function(l){ counts[l.status]=(counts[l.status]||0)+1; });
-    $('hPipe').innerHTML=H_STEPS.map(function(s){ return '<div class="hp" style="--hc:'+s[2]+'"><b class="num">'+(counts[s[0]]||0)+'</b><span>'+s[1]+'</span></div>'; }).join('');
-    $('hLeadCount').textContent=H.leads.length+(H.leads.length===1?' lead':' leads');
-    var order={talking:0,won:1,replied:2,dm:3,paid:4,lost:5};
-    var list=H.leads.slice().sort(function(a,b){ return (order[a.status]-order[b.status]) || (b.ts-a.ts); });
-    $('hLeads').innerHTML=list.length? list.map(function(l){ return hLeadRow(l,fx); }).join('') : '<li class="h-empty">No leads yet. DM your first business, then log it here.</li>';
-    if(fx.added){ var r=document.querySelector('#hLeads .item[data-id="'+fx.added+'"]'); if(r) pop(r,'enter-row'); }
+    var D=S.plan.done, all=0, done=0, cur=rsNowIdx();
+    RS.forEach(function(mo){ mo.goals.forEach(function(g){ all++; if(D[g[0]]) done++; }); });
+    var pct=all?Math.round(done/all*100):0;
+    $('rsCount').textContent=done+'/'+all;
+    $('rsChip').textContent=pct+'%';
+    $('rsBar').style.width=pct+'%';
+    var cm=RS[cur], left=cm.goals.filter(function(g){return !D[g[0]]}).length;
+    $('rsNote').textContent= done===all?'Launch-ready. You proved it. 🏆' : left? left+(left===1?' goal':' goals')+' left in '+cm.name+'.' : cm.name+' done. Get ahead on next month.';
+    $('rsMonths').innerHTML=RS.map(function(mo,mi){
+      var n=mo.goals.filter(function(g){return D[g[0]]}).length, full=n===mo.goals.length;
+      var cls='card rs-month'+(mi===cur?' now':'')+(mi<cur?' past':'')+(full?' full':'');
+      return '<div class="'+cls+'" style="margin-bottom:14px"><div class="card-head"><div><h2>'+mo.name+(mi===cur?'<span class="rs-tag">This month</span>':'')+'</h2>'+
+        '<div class="when">'+esc(mo.money)+(mo.total?' · '+esc(mo.total):'')+'</div></div>'+
+        '<span class="count num'+(full?' full':'')+'">'+n+'/'+mo.goals.length+'</span></div>'+
+        '<ul class="list">'+mo.goals.map(function(g,gi){
+          var on=!!D[g[0]];
+          return '<li class="item'+(on?' done':'')+(fx.just===g[0]&&on?' just':'')+'" data-act="goal" data-g="'+g[0]+'" style="--c:'+COLORS[(mi+gi)%COLORS.length]+'"><span class="tdot"></span><button type="button" class="check" data-act="goal" data-g="'+g[0]+'" aria-label="'+(on?'Untick ':'Tick ')+esc(g[1])+'">'+CHECK+'</button><span class="text">'+esc(g[1])+'</span></li>';
+        }).join('')+'</ul>'+(mo.note?'<div class="rs-note">'+esc(mo.note)+'</div>':'')+'</div>';
+    }).join('');
   }
-  function hLead(id){ for(var i=0;i<S.hustle.leads.length;i++) if(S.hustle.leads[i].id===id) return S.hustle.leads[i]; return null; }
-
-  $('hAdd').addEventListener('submit',function(e){
-    e.preventDefault(); var inp=$('hName'), v=inp.value.trim();
-    if(!v){ pop(inp,'shake'); return; }
-    var l={id:uid(),name:v,kind:$('hKind').value,status:'dm',dmDate:todayKey,price:0,ts:Date.now()};
-    S.hustle.leads.push(l); var before=hDmToday(); hAddDm(); inp.value=''; save();
-    var p=centerOf(this.querySelector('button')); burst(p.x,p.y,18,6);
-    renderHustle({added:l.id, dot:Math.min(before,2)});
-  });
-  document.addEventListener('change',function(e){
-    var id=e.target.getAttribute && e.target.getAttribute('data-price'); if(!id) return;
-    var l=hLead(id); if(!l) return; var was=l.status==='paid'?(+l.price||0):0;
-    l.price=Math.max(0,Math.round(+e.target.value||0)); save(); renderHustle();
-  });
   document.addEventListener('click',function(e){
-    if(e.target.closest('[data-stop]') && !e.target.closest('button')) return;
-    var el=e.target.closest('[data-act]'); if(!el) return;
-    var act=el.getAttribute('data-act'); if(act.charAt(0)!=='h') return;
-    var id=el.getAttribute('data-id'), l=id?hLead(id):null, p;
-    if(act==='hToggle'){ hOpen=hOpen===id?null:id; renderHustle(); }
-    else if(act==='hStatus' && l){
-      var s=el.getAttribute('data-s'); if(l.status===s) return;
-      l.status=s; save();
-      if(s==='paid'){ if(!l.price){ toast('Add the price so it counts towards your earnings.'); } p=centerOf(el); burst(p.x,p.y,40,9,['#48D7A4','#FFC23D','#FFFFFF','#7DB4FF']); setTimeout(rain,250); }
-      else if(s==='won'){ p=centerOf(el); burst(p.x,p.y,30,8,['#FFC23D','#FFFFFF','#7DB4FF']); toast('Client won! Ask for half the payment upfront.'); }
-      else if(s==='replied'||s==='talking'){ p=centerOf(el); burst(p.x,p.y,14,5); }
-      renderHustle({bump:id});
+    var el=e.target.closest('[data-act="goal"]'); if(!el) return;
+    var g=el.getAttribute('data-g'), D=S.plan.done;
+    if(D[g]) delete D[g]; else D[g]=todayKey;
+    save();
+    if(D[g]){
+      var p=centerOf(el); burst(p.x,p.y,18,6);
+      var mo=null; RS.forEach(function(m){ m.goals.forEach(function(x){ if(x[0]===g) mo=m; }); });
+      if(mo && mo.goals.every(function(x){return D[x[0]]})){ setTimeout(rain,200); toast(mo.name+' complete 🔥'); }
     }
-    else if(act==='hFollow' && l){ l.dmDate=todayKey; var before=hDmToday(); hAddDm(); save(); p=centerOf(el); burst(p.x,p.y,14,5); renderHustle({dot:Math.min(before,2)}); toast('Follow-up logged. Counts as a DM.'); }
-    else if(act==='hDel' && l){
-      if(!el.dataset.armed){ el.dataset.armed='1'; el.textContent='Tap again'; setTimeout(function(){ delete el.dataset.armed; el.textContent='Delete'; },2500); return; }
-      S.hustle.leads=S.hustle.leads.filter(function(x){return x.id!==id}); hOpen=null; save(); renderHustle();
-    }
-    else if(act==='hCopy'){
-      var txt=H_DM[el.getAttribute('data-lang')];
-      try{ navigator.clipboard.writeText(txt).then(function(){ toast('Copied. Paste it in their DMs.'); pop(el); },function(){ toast('Copy didn’t work. Try again.'); }); }catch(_){ toast('Copy didn’t work. Try again.'); }
-    }
+    renderHustle({just:g});
   });
 
   function show(view,animate){
