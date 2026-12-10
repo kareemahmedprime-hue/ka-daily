@@ -213,8 +213,8 @@ button:active{transform:scale(.93)}
 @keyframes viewIn{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 .view[hidden]{display:none}
 .nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:rgba(7,13,43,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
-.nav-inner{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.tab{background:none;border:0;border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-weight:700;font-size:13px}
+.nav-inner{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.tab{background:none;border:0;border-radius:16px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-weight:700;font-size:13px}
 .tab[aria-selected="true"]{color:#fff;background:var(--grad);box-shadow:0 6px 20px rgba(43,84,196,.45)}
 .tab[aria-selected="true"] svg{animation:bump .5s var(--spring)}
 .foot{text-align:center;font-size:13px;color:var(--muted)}
@@ -364,6 +364,35 @@ button:active{transform:scale(.93)}
 .rs-tips{list-style:none;margin:0;padding:0 12px 12px;display:flex;flex-direction:column;gap:10px}
 .rs-tips li{font-size:14px;font-weight:600;line-height:1.5;color:var(--muted)}
 .rs-tips b{color:var(--text)}
+/* games */
+.g-next{padding:14px 18px 16px}
+.g-next .g-lbl{font-size:12px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.12em}
+.g-next .g-big{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:6px}
+.g-next .g-nm{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.g-next .g-pc{font-family:var(--display);font-weight:800;font-size:26px;color:var(--cyan);flex:none}
+.g-next .rs-bar{margin:12px 0 6px}
+.g-next .g-sub{margin:0}
+.g-row{padding:14px 12px 12px;margin:0 6px}
+.g-row+.g-row{border-top:1px solid rgba(42,58,143,.7)}
+.g-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.g-name{font-weight:800;font-size:16px;min-width:0;overflow-wrap:anywhere}
+.g-sub{font-size:13px;font-weight:600;color:var(--muted);margin-top:3px}
+.g-st{font-weight:800}
+.g-st.playing{color:var(--cyan)}
+.g-st.done{color:var(--good)}
+.g-pct{font-family:var(--display);font-weight:800;font-size:20px;color:var(--text);flex:none}
+.g-row.done .g-pct{color:var(--good)}
+.g-row.new .g-pct{color:var(--muted)}
+.g-bar{margin:10px 0 10px;height:10px}
+.g-row.done .g-bar i{background:var(--good);box-shadow:0 0 14px rgba(72,215,164,.5)}
+.g-ctl{display:flex;align-items:center;gap:8px}
+.g-ctl input[type=range]{flex:1;min-width:0;accent-color:var(--cyan);height:28px}
+.g-btn{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-weight:800;font-size:13px;color:var(--text);flex:none;min-width:42px}
+.g-btn:active{background:rgba(125,180,255,.2)}
+.g-del{color:var(--muted);min-width:36px}
+.g-del.armed{color:#fff;background:var(--bad);border-color:var(--bad)}
+.g-row.just .g-pct{animation:bump .5s var(--spring)}
+.g-empty{padding:14px 12px;color:var(--muted);font-weight:600;font-size:14px}
 
 /* workout */
 .wo-tag{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9CC4FF;margin-bottom:4px}
@@ -657,6 +686,32 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     </div>
   </section>
 
+  <!-- GAMES: PLAY LIST -->
+  <section class="view" id="view-games" aria-labelledby="gTitle" hidden>
+    <div class="stack">
+      <div class="top">
+        <div>
+          <div class="date">PS Plus · Adventure &amp; RPG</div>
+          <h1 id="gTitle">Play <span class="gtext">List</span></h1>
+        </div>
+        <div class="fstat num" id="gChip">0 done</div>
+      </div>
+
+      <div class="card g-next" id="gNext"></div>
+
+      <div class="card">
+        <div class="card-head"><h2>My games</h2><span class="count num" id="gCount"></span></div>
+        <ul class="list" id="gList"></ul>
+        <form class="add" id="addGame">
+          <label for="gameInput" style="position:absolute;left:-9999px">New game</label>
+          <input id="gameInput" placeholder="Add a game…" autocomplete="off" maxlength="60">
+          <button type="submit">Add</button>
+        </form>
+      </div>
+      <div class="lk-note" style="padding:0 6px">Slide or tap ±5 after each session. Games can leave the PS Plus catalog, so finish the ones you love first.</div>
+    </div>
+  </section>
+
   <!-- RULES & ROUTINES -->
   <section class="view" id="view-routines" aria-labelledby="rrTitle" hidden>
     <div class="stack">
@@ -742,7 +797,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     </div>
   </section>
 
-  <p class="foot">KA Daily <span class="demo-tag">v2.2</span> · <button type="button" id="resetBtn">Reset everything</button></p>
+  <p class="foot">KA Daily <span class="demo-tag">v2.3</span> · <button type="button" id="resetBtn">Reset everything</button></p>
 </main>
 
 <nav class="nav" aria-label="Sections">
@@ -758,6 +813,10 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     <button class="tab" role="tab" id="tab-hustle" data-view="hustle" aria-selected="false">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
       Hustle
+    </button>
+    <button class="tab" role="tab" id="tab-games" data-view="games" aria-selected="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.96 3.43l-.73 5.1a2.9 2.9 0 0 0 5.27 2.06L8.5 14h7l1.22 1.59a2.9 2.9 0 0 0 5.27-2.06l-.73-5.1A4 4 0 0 0 17.3 5z"/></svg>
+      Games
     </button>
     <button class="tab" role="tab" id="tab-routines" data-view="routines" aria-selected="false">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
@@ -961,6 +1020,16 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
   if(S.scroll==null) S.scroll=0;
   if(!S.unl) S.unl={};
   if(!S.plan) S.plan={done:{}};
+  function defaultGames(){
+    return [
+      {id:'g1',name:'Ghost of Tsushima',note:'Samurai open world',pct:0,upd:0},
+      {id:'g2',name:'Mass Effect Legendary Edition',note:'Sci-fi RPG trilogy',pct:0,upd:0},
+      {id:'g3',name:'Dynasty Warriors: Origins',note:'Hack-and-slash action RPG',pct:0,upd:0},
+      {id:'g4',name:'Astro Bot',note:'Short and fun platformer',pct:0,upd:0},
+      {id:'g5',name:'Freedom Wars Remastered',note:'Dystopian action RPG',pct:0,upd:0}
+    ];
+  }
+  if(!S.games) S.games=defaultGames();
   delete S.hustle;
   if(S.winsVer!==3 && S.date===todayKey){
     S.tasks=freshWins().concat(S.tasks.filter(function(t){return !t.win}));
@@ -1401,7 +1470,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
   }
   addHandler('addTask','taskInput',function(v){ var t={id:uid(),text:v,done:false,c:nextColor()}; S.tasks.push(t); save(); renderToday({added:t.id, enterCard:true}); });
   addHandler('addRule','ruleInput',function(v){ var r={id:uid(),text:v,state:''}; S.rules.push(r); save(); renderRoutines({added:r.id}); });
-  $('resetBtn').addEventListener('click',function(){ var b=$('resetBtn'); if(!b.dataset.armed){ b.dataset.armed='1'; b.textContent='Tap again to erase everything'; setTimeout(function(){ delete b.dataset.armed; b.textContent='Reset everything'; },3000); return; } delete b.dataset.armed; b.textContent='Reset everything'; S=defaults(); S.focus=fDefaults(); F=S.focus; S.sleep={}; S.wakeTarget='04:50'; S.scroll=0; S.unl={}; S.plan={done:{}}; save(); shownPct=null; applyMood(); renderToday({enterCard:true, force:true}); renderRoutines(); renderFocus(); renderHustle(); });
+  $('resetBtn').addEventListener('click',function(){ var b=$('resetBtn'); if(!b.dataset.armed){ b.dataset.armed='1'; b.textContent='Tap again to erase everything'; setTimeout(function(){ delete b.dataset.armed; b.textContent='Reset everything'; },3000); return; } delete b.dataset.armed; b.textContent='Reset everything'; S=defaults(); S.focus=fDefaults(); F=S.focus; S.sleep={}; S.wakeTarget='04:50'; S.scroll=0; S.unl={}; S.plan={done:{}}; S.games=defaultGames(); save(); shownPct=null; applyMood(); renderToday({enterCard:true, force:true}); renderRoutines(); renderFocus(); renderHustle(); renderGames(); });
 
   /* ---------- focus timer ---------- */
   var FPRE={focus:[15,25,45,60],'break':[5,10,15,20]};
@@ -1630,11 +1699,104 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     renderHustle({just:g});
   });
 
+  /* ---------- games ---------- */
+  function gStatus(p){ return p>=100?'done':p>0?'playing':'new'; }
+  function gAgo(t){
+    if(!t) return '';
+    var a=new Date(t), d0=new Date(a.getFullYear(),a.getMonth(),a.getDate()), n0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var d=Math.round((n0-d0)/86400000);
+    return d<=0?'today':d===1?'yesterday':d+' days ago';
+  }
+  function gSorted(){
+    var rank={playing:0,'new':1,done:2};
+    return S.games.map(function(g,i){return {g:g,i:i}}).sort(function(a,b){
+      var ra=rank[gStatus(a.g.pct)], rb=rank[gStatus(b.g.pct)];
+      if(ra!==rb) return ra-rb;
+      if(ra===0) return (b.g.upd||0)-(a.g.upd||0);
+      return a.i-b.i;
+    }).map(function(x){return x.g});
+  }
+  function gSub(g){
+    var st=gStatus(g.pct), lbl=st==='done'?'Completed 🏆':st==='playing'?'Playing':'Not started';
+    var parts=[];
+    if(g.note) parts.push(esc(g.note));
+    parts.push('<span class="g-st '+st+'">'+lbl+'</span>');
+    if(g.upd) parts.push(gAgo(g.upd));
+    return parts.join(' · ');
+  }
+  function renderGames(fx){
+    if(!$('gList')) return;
+    fx=fx||{};
+    var list=gSorted(), done=list.filter(function(g){return g.pct>=100}).length, playing=list.filter(function(g){return gStatus(g.pct)==='playing'});
+    $('gChip').textContent=done+' done';
+    $('gCount').textContent=done+'/'+list.length;
+    $('gCount').classList.toggle('full',list.length>0&&done===list.length);
+    var nx=$('gNext'), next=playing[0]||list.filter(function(g){return g.pct<=0})[0];
+    if(next){
+      nx.innerHTML='<div class="g-lbl">'+(playing.length?'Continue':'Start next')+'</div>'+
+        '<div class="g-big"><div class="g-nm">'+esc(next.name)+'</div><div class="g-pc num">'+next.pct+'%</div></div>'+
+        '<div class="rs-bar"><i style="width:'+next.pct+'%"></i></div>'+
+        '<div class="g-sub">'+(playing.length>1?playing.length+' games in progress':next.upd?'Last played '+gAgo(next.upd):'Fresh start')+'</div>';
+    } else {
+      nx.innerHTML='<div class="g-lbl">Play list</div><div class="g-big"><div class="g-nm">'+(list.length?'Everything completed 🏆':'Add a game to start')+'</div></div>';
+    }
+    $('gList').innerHTML=list.length?list.map(function(g){
+      var st=gStatus(g.pct), nm=esc(g.name);
+      return '<li class="g-row '+st+(fx.just===g.id?' just':'')+'" data-gid="'+g.id+'">'+
+        '<div class="g-top"><div style="min-width:0"><div class="g-name">'+nm+'</div><div class="g-sub">'+gSub(g)+'</div></div><div class="g-pct num">'+g.pct+'%</div></div>'+
+        '<div class="rs-bar g-bar"><i style="width:'+g.pct+'%"></i></div>'+
+        '<div class="g-ctl">'+
+          '<button type="button" class="g-btn" data-act="gstep" data-d="-5" aria-label="Minus 5 percent for '+nm+'">−5</button>'+
+          '<input type="range" min="0" max="100" step="1" value="'+g.pct+'" aria-label="Progress for '+nm+'">'+
+          '<button type="button" class="g-btn" data-act="gstep" data-d="5" aria-label="Plus 5 percent for '+nm+'">+5</button>'+
+          '<button type="button" class="g-btn g-del" data-act="gdel" aria-label="Remove '+nm+'">✕</button>'+
+        '</div></li>';
+    }).join(''):'<li class="g-empty">No games yet. Add one below.</li>';
+  }
+  function gById(id){ for(var i=0;i<S.games.length;i++){ if(S.games[i].id===id) return S.games[i]; } return null; }
+  function gSet(g,p,el){
+    p=Math.max(0,Math.min(100,Math.round(p)));
+    if(p===g.pct) return;
+    var was=g.pct; g.pct=p; g.upd=Date.now(); save();
+    if(p>=100 && was<100){
+      if(el){ var c=centerOf(el); burst(c.x,c.y,26,7); }
+      setTimeout(rain,200); toast(g.name+' completed 🏆');
+    }
+    renderGames({just:g.id});
+  }
+  $('gList').addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]'); if(!b) return;
+    var row=b.closest('.g-row'), g=row&&gById(row.getAttribute('data-gid')); if(!g) return;
+    if(b.getAttribute('data-act')==='gstep'){ gSet(g,g.pct+(+b.getAttribute('data-d')),row.querySelector('.g-pct')); }
+    else if(b.getAttribute('data-act')==='gdel'){
+      if(!b.classList.contains('armed')){ b.classList.add('armed'); b.textContent='Remove?'; setTimeout(function(){ if(b.isConnected){ b.classList.remove('armed'); b.textContent='✕'; } },3000); return; }
+      S.games=S.games.filter(function(x){return x!==g}); save(); toast(g.name+' removed'); renderGames();
+    }
+  });
+  $('gList').addEventListener('input',function(e){
+    if(e.target.type!=='range') return;
+    var row=e.target.closest('.g-row'), v=+e.target.value;
+    row.querySelector('.g-pct').textContent=v+'%';
+    row.querySelector('.g-bar i').style.width=v+'%';
+  });
+  $('gList').addEventListener('change',function(e){
+    if(e.target.type!=='range') return;
+    var row=e.target.closest('.g-row'), g=gById(row.getAttribute('data-gid'));
+    if(g) gSet(g,+e.target.value,row.querySelector('.g-pct'));
+  });
+  $('addGame').addEventListener('submit',function(e){
+    e.preventDefault();
+    var inp=$('gameInput'), v=inp.value.trim(); if(!v) return;
+    var id='g'+Date.now().toString(36);
+    S.games.push({id:id,name:v,note:'',pct:0,upd:0}); save();
+    inp.value=''; renderGames({just:id}); toast(v+' added 🎮');
+  });
+
   function show(view,animate){
-    if(['routines','focus','hustle'].indexOf(view)<0) view='today';
+    if(['routines','focus','hustle','games'].indexOf(view)<0) view='today';
     curView=view;
     var v=$('view-'+view);
-    ['today','focus','hustle','routines'].forEach(function(n){
+    ['today','focus','hustle','games','routines'].forEach(function(n){
       $('view-'+n).hidden=n!==view;
       $('tab-'+n).setAttribute('aria-selected',String(n===view));
     });
@@ -1647,7 +1809,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
   });
   window.addEventListener('hashchange',function(){ show(location.hash.slice(1),true); });
 
-  applyMood(); renderToday({enterCard:true}); renderRoutines(); renderFocus(); renderHustle(); show(location.hash.slice(1),false);
+  applyMood(); renderToday({enterCard:true}); renderRoutines(); renderFocus(); renderHustle(); renderGames(); show(location.hash.slice(1),false);
   if(F.running){ if(fLeft()<=0) fComplete(true); else loop(); }
 })();
 </script>
