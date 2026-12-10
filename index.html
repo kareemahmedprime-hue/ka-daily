@@ -691,7 +691,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     <div class="stack">
       <div class="top">
         <div>
-          <div class="date">PS Plus · Adventure &amp; RPG</div>
+          <div class="date">The big ones · finish them</div>
           <h1 id="gTitle">Play <span class="gtext">List</span></h1>
         </div>
         <div class="fstat num" id="gChip">0 done</div>
@@ -797,7 +797,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     </div>
   </section>
 
-  <p class="foot">KA Daily <span class="demo-tag">v2.3</span> · <button type="button" id="resetBtn">Reset everything</button></p>
+  <p class="foot">KA Daily <span class="demo-tag">v2.4</span> · <button type="button" id="resetBtn">Reset everything</button></p>
 </main>
 
 <nav class="nav" aria-label="Sections">
@@ -1023,13 +1023,20 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
   function defaultGames(){
     return [
       {id:'g1',name:'Ghost of Tsushima',note:'Samurai open world',pct:0,upd:0},
-      {id:'g2',name:'Mass Effect Legendary Edition',note:'Sci-fi RPG trilogy',pct:0,upd:0},
-      {id:'g3',name:'Dynasty Warriors: Origins',note:'Hack-and-slash action RPG',pct:0,upd:0},
       {id:'g4',name:'Astro Bot',note:'Short and fun platformer',pct:0,upd:0},
-      {id:'g5',name:'Freedom Wars Remastered',note:'Dystopian action RPG',pct:0,upd:0}
+      {id:'g6',name:"Marvel's Spider-Man 2",note:'Swing through New York',pct:0,upd:0},
+      {id:'g7',name:'The Last of Us Part I',note:'Story-driven survival',pct:0,upd:0},
+      {id:'g8',name:'God of War Ragnarök',note:'Norse mythology epic',pct:0,upd:0}
     ];
   }
   if(!S.games) S.games=defaultGames();
+  if(S.gamesVer!==2){
+    // v2 list: drop the RPGs, keep any progress and games added by hand
+    var gOld={}; S.games.forEach(function(g){ gOld[g.id]=g; });
+    var gNew=defaultGames().map(function(g){ return gOld[g.id]||g; });
+    S.games.forEach(function(g){ if(!/^g[1-8]$/.test(g.id)) gNew.push(g); });
+    S.games=gNew; S.gamesVer=2;
+  }
   delete S.hustle;
   if(S.winsVer!==3 && S.date===todayKey){
     S.tasks=freshWins().concat(S.tasks.filter(function(t){return !t.win}));
@@ -1470,7 +1477,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
   }
   addHandler('addTask','taskInput',function(v){ var t={id:uid(),text:v,done:false,c:nextColor()}; S.tasks.push(t); save(); renderToday({added:t.id, enterCard:true}); });
   addHandler('addRule','ruleInput',function(v){ var r={id:uid(),text:v,state:''}; S.rules.push(r); save(); renderRoutines({added:r.id}); });
-  $('resetBtn').addEventListener('click',function(){ var b=$('resetBtn'); if(!b.dataset.armed){ b.dataset.armed='1'; b.textContent='Tap again to erase everything'; setTimeout(function(){ delete b.dataset.armed; b.textContent='Reset everything'; },3000); return; } delete b.dataset.armed; b.textContent='Reset everything'; S=defaults(); S.focus=fDefaults(); F=S.focus; S.sleep={}; S.wakeTarget='04:50'; S.scroll=0; S.unl={}; S.plan={done:{}}; S.games=defaultGames(); save(); shownPct=null; applyMood(); renderToday({enterCard:true, force:true}); renderRoutines(); renderFocus(); renderHustle(); renderGames(); });
+  $('resetBtn').addEventListener('click',function(){ var b=$('resetBtn'); if(!b.dataset.armed){ b.dataset.armed='1'; b.textContent='Tap again to erase everything'; setTimeout(function(){ delete b.dataset.armed; b.textContent='Reset everything'; },3000); return; } delete b.dataset.armed; b.textContent='Reset everything'; S=defaults(); S.focus=fDefaults(); F=S.focus; S.sleep={}; S.wakeTarget='04:50'; S.scroll=0; S.unl={}; S.plan={done:{}}; S.games=defaultGames(); S.gamesVer=2; save(); shownPct=null; applyMood(); renderToday({enterCard:true, force:true}); renderRoutines(); renderFocus(); renderHustle(); renderGames(); });
 
   /* ---------- focus timer ---------- */
   var FPRE={focus:[15,25,45,60],'break':[5,10,15,20]};
