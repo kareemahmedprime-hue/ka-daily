@@ -410,7 +410,11 @@ button:active{transform:scale(.93)}
 .wo-rounds button.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(43,84,196,.45)}
 .wo-rounds button.pop{animation:bump .5s var(--spring)}
 
-/* win rotation */
+/* plan your day */
+.carry{padding:4px 12px 12px}
+.carry-label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:4px 0 8px}
+.carry-chips{display:flex;flex-wrap:wrap;gap:8px}
+.carry[hidden]{display:none}
 .wnum{font-size:18px;width:24px;text-align:center}
 .wcat{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin-top:2px}
 .item.done .wcat{color:var(--muted)}
@@ -536,7 +540,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
           <div class="val num" id="ringVal">0%</div>
         </div>
         <div style="flex:1">
-          <div class="label num" id="progLabel">0 of 5 wins</div>
+          <div class="label num" id="progLabel">Plan your day</div>
           <div class="muted" style="font-size:14px" id="progSub">Tick them off one by one.</div>
           <div class="bar"><i id="barFill" style="width:0"></i></div>
         </div>
@@ -563,13 +567,17 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
       </div>
 
       <div class="card">
-        <div class="card-head"><h2 id="winsHead">Today's 5 wins</h2><span class="count num" id="taskCount"></span></div>
+        <div class="card-head"><h2 id="winsHead">Today's tasks</h2><span class="count num" id="taskCount"></span></div>
         <ul class="list" id="taskList"></ul>
         <form class="add" id="addTask">
           <label for="taskInput" style="position:absolute;left:-9999px">New task</label>
-          <input id="taskInput" placeholder="Add a bonus task (optional)…" autocomplete="off" maxlength="80">
+          <input id="taskInput" placeholder="Add a task for today…" autocomplete="off" maxlength="80" enterkeyhint="done">
           <button type="submit">Add</button>
         </form>
+        <div class="carry" id="carryWrap" hidden>
+          <div class="carry-label">Not finished yesterday · tap to add</div>
+          <div class="carry-chips" id="carryChips"></div>
+        </div>
       </div>
 
       <div class="card" id="sleepCard">
@@ -797,7 +805,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     </div>
   </section>
 
-  <p class="foot">KA Daily <span class="demo-tag">v2.5</span> · <button type="button" id="resetBtn">Reset everything</button></p>
+  <p class="foot">KA Daily <span class="demo-tag">v3.0</span> · <button type="button" id="resetBtn">Reset everything</button></p>
 </main>
 
 <nav class="nav" aria-label="Sections">
@@ -841,61 +849,6 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
   var SCHEDULE={0:[],1:[],2:[],3:[],4:[CHEAT],5:[FREE],6:[SAT_BUILD,LOOKBACK]};
   var WEEKEND=function(d){ return d===5||d===6; };
 
-
-  // Win Rotation: 5 simple wins a day (none on Friday), one from each category.
-  // Each category's pool is shuffled once and walked one step per day, so the same
-  // weekday gets different wins from week to week. No pool length is a multiple of 7.
-  var W=function(t,tag){ return {t:t,tag:tag||''}; };
-  var WORKOUT_W=W('20-min workout (Routines tab)','workout'), STRETCH_W=W('10-min stretch','stretch'), DM_W=W('Send 3 outreach DMs','dm'), LIGHTS_W=W('Lights out by 9:30','sleep');
-  var POOLS={
-    learn:{label:'Learn',ico:'📚',items:[
-      'Read 10 pages of any book','Learn one new Canva trick and try it','Watch a 10-min video on branding, then explain it out loud',
-      'Finish today’s homework before 5 PM','Learn 5 new English words and use one today','Study 25 min with the Focus timer',
-      'Look up how a car turbo works','Learn one photography rule and take a photo using it','Watch a short video on saving money and write 3 points',
-      'Review today’s school notes for 15 min','Learn a keyboard shortcut that saves you time','Find 3 brands you like and note what makes their posts good',
-      'Learn one new fact about Riyadh or Saudi history','Practise 10 min of your hardest subject','Watch a CapCut tutorial and try one effect',
-      'Read about a young founder who started early','Learn the difference between serif and sans-serif fonts','Teach someone at home something you learned this week',
-      'Write down 3 things you learned today','Learn how Instagram picks which posts to show','Learn one colour rule for design and use it',
-      'Listen to a podcast episode about business or design','Study for your next test for 20 min','Look up how a famous clothing brand started'
-    ].map(function(t){return W(t);})},
-    move:{label:'Move',ico:'💪',items:[
-      WORKOUT_W,STRETCH_W,W('Go for a ride'),WORKOUT_W,W('Plank challenge: beat your last time'),STRETCH_W,
-      W('15 push-ups spread through the day'),WORKOUT_W,W('3 sets of chair dips'),STRETCH_W,W('Core only: dead bugs and crunches, 3 rounds'),
-      WORKOUT_W,W('Swim, if you can get to a pool'),STRETCH_W,W('Walk 15 min, only if your leg feels good'),WORKOUT_W,
-      W('20 min of fresh air outside'),W('Shoulder and neck stretch after school'),WORKOUT_W,W('Go for a ride'),STRETCH_W,W('Move to 2 songs, any way you like')
-    ]},
-    build:{label:'Build',ico:'🛠️',items:[
-      DM_W,W('Make one portfolio piece for KA Designs'),W('Write 3 product description ideas for Origin'),W('Set up the private Core Casuals Instagram'),
-      W('Redesign one local business’s post to send in a DM'),DM_W,W('Design one Core Casuals teaser in Canva'),W('Plan 3 future Core Casuals posts'),
-      W('Post something on KA Designs'),W('Research how 2 small clothing brands launched'),DM_W,W('Write the inventory order message for Core Casuals'),
-      W('Note 3 ideas to build hype for the Origin drop'),W('Follow up with one business that hasn’t replied'),W('Improve one old design (fonts, spacing, colours)'),
-      DM_W,W('Write 5 caption ideas for KA Designs'),W('Make a story highlight cover for KA Designs'),W('List what you still need before Core Casuals launches'),
-      W('Check what 3 other designers in Riyadh charge'),W('Make one portfolio piece for KA Designs'),W('Design a KA Designs price list post'),W('Make a gaming thumbnail for practice')
-    ]},
-    enjoy:{label:'Enjoy',ico:'🎮',items:[
-      'Play 1v1s with your friend','Eat dinner with family, phone away','Go for a ride or walk with someone','Watch a movie or an episode you like',
-      'Call or meet up with a friend','Play your favourite game, guilt-free','Try a new snack or food','Spot cool cars when you’re out 🏎️',
-      'Take 5 nice photos of anything','Listen to a full album you like','Play a game with your family','Make a car edit just for fun',
-      'Do something nice for someone at home','30 min with no screens, doing anything you like','Design something just for you, not for work','Play Rocket League just for fun',
-      'Go somewhere new with family','Have a laugh with a friend','Try a new game mode for fun','Have a slow breakfast with no rush',
-      'Plan something fun for the weekend','Watch car videos you love','Go to the mall or out with family','Do nothing productive for an hour, guilt-free'
-    ].map(function(t){return W(t);})},
-    reset:{label:'Reset',ico:'🌙',items:[
-      LIGHTS_W,W('Phone charges outside your room tonight'),W('Drink 6 glasses of water'),W('Tidy your desk'),LIGHTS_W,W('No reels until after school'),
-      W('Help with one chore at home'),W('Write one thing you’re proud of today'),LIGHTS_W,W('Eat a fruit or vegetable with lunch'),W('Take 5 slow breaths when you feel stressed'),
-      W('Clean up your phone’s home screen'),LIGHTS_W,W('Pack your stuff for tomorrow'),W('Say something kind to yourself'),W('Have a proper breakfast'),
-      W('Phone charges outside your room tonight'),W('10 min in the sun'),W('Turn off notifications during school'),W('Organise your Canva folders'),W('Put your clothes away'),W('Make your bed')
-    ]}
-  };
-  var SLOTS=['learn','move','build','enjoy','reset'];
-  function seeded(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
-  var PERM={};
-  SLOTS.forEach(function(slot,si){ var n=POOLS[slot].items.length, a=[], r=seeded(2027+si*101), i, j, x; for(i=0;i<n;i++) a.push(i); for(i=n-1;i>0;i--){ j=Math.floor(r()*(i+1)); x=a[i]; a[i]=a[j]; a[j]=x; } PERM[slot]=a; });
-  function dayNumOf(d){ return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000); }
-  function winItem(slot,k){
-    var a=PERM[slot], it=POOLS[slot].items[a[(dayNumOf(new Date())+k)%a.length]];
-    return it;
-  }
 
   var MEALS={
     breakfast:[
@@ -950,14 +903,8 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
   var uid=function(){return Math.random().toString(36).slice(2,9)};
   var colorN=0; function nextColor(){ return COLORS[(colorN++)%COLORS.length]; }
 
-  var WIN_COL={learn:'#7DB4FF',move:'#48D7A4',build:'#5B8DEF',enjoy:'#FFC23D',reset:'#B9D5FF'};
-  function freshWins(){
-    if(todayIdx===5) return [];
-    return SLOTS.map(function(slot,i){
-      var it=winItem(slot,0);
-      return {id:uid(),text:it.t,tag:it.tag,slot:slot,k:0,done:false,win:true,n:i+1,c:WIN_COL[slot]};
-    });
-  }
+  // Plan your day: tasks are logged by Kareem each morning and cleared every night.
+  function freshWins(){ return []; }
 
   var SET_VER=7;
   function defaultRules(){
@@ -1047,24 +994,24 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     S.gamesVer=3;
   }
   delete S.hustle;
-  if(S.winsVer!==3 && S.date===todayKey){
-    S.tasks=freshWins().concat(S.tasks.filter(function(t){return !t.win}));
-    S.countedToday=false;
+  if(S.winsVer!==4){
+    if(S.date===todayKey) S.tasks=S.tasks.filter(function(t){return !t.win});
+    S.countedToday=false; S.winsVer=4;
   }
-  S.winsVer=3;
+  if(!S.carry) S.carry=[];
   if(S.setVer!==SET_VER){ S.rules=defaultRules(); S.routines=defaultRoutines(); S.setVer=SET_VER; }
   var F=S.focus;
 
   if(S.date!==todayKey){
-    // streak survives if the last day was fully won (or was a free Friday) and no win-day was skipped since
+    // streak survives if the last day's tasks were all done (or it was a free Friday) and no day was skipped since
     var p=S.date.split('-'), last=new Date(+p[0],+p[1]-1,+p[2]);
     var today0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
     var missed=false, dd=new Date(last);
     while(true){ dd.setDate(dd.getDate()+1); if(dd>=today0) break; if(dd.getDay()!==5){ missed=true; break; } }
     if((!S.countedToday && last.getDay()!==5) || missed) S.streak=0;
     F.sessions=[]; F.done=null; F.taskId=null;
-    var extras=S.tasks.filter(function(t){return !t.win && !t.done});
-    S.tasks=freshWins().concat(extras);
+    S.carry=S.tasks.filter(function(t){return !t.done}).map(function(t){return t.text}).slice(0,8);
+    S.tasks=[];
     S.rules.forEach(function(r){r.state=''});
     S.routines.forEach(function(r){r.items.forEach(function(i){i.done=false})});
     S.scroll=0; S.unl={};
@@ -1136,18 +1083,18 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     var h=now.getHours();
     $('hello').innerHTML=S.kaizen?'<span class="gtext">KA Kaizen</span> is here':(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', <span class="gtext">Kareem</span>';
 
-    var wins=S.tasks.filter(function(t){return t.win}), free=todayIdx===5;
-    var total=wins.length, done=wins.filter(function(t){return t.done}).length;
-    var pct=free?100:(total?Math.round(done/total*100):0);
+    var free=todayIdx===5;
+    var total=S.tasks.length, done=S.tasks.filter(function(t){return t.done}).length;
+    var pct=total?Math.round(done/total*100):(free?100:0);
     $('ringArc').setAttribute('stroke-dashoffset',String(207.3-207.3*pct/100));
     countTo($('ringVal'),pct);
     $('barFill').style.width=pct+'%';
-    $('progLabel').textContent=free?'Free day 🌴':done+' of '+total+' wins';
+    $('progLabel').textContent=total?done+' of '+total+(total===1?' task':' tasks'):(free?'Free day 🌴':'Plan your day');
     $('progSub').textContent= S.kaizen
-      ? (free?'Free day. He rests on purpose.' : done===total?'Near perfect. Day won.' : done===0?'Locked in. First win, now.' : (total-done)+' left. No excuses, only adjustments.')
-      : (free?'No wins today. Rest, play, enjoy.' : done===total?'All 5 done. Nice one.' : done===0?'One small win at a time.' : (total-done)+(total-done===1?' win':' wins')+' left. You’ve got this.');
-    var tc=$('taskCount'); tc.textContent=free?'Free':done+'/'+total; tc.className='count num'+(free||(total&&done===total)?' full':'');
-    $('winsHead').textContent=free?'Bonus tasks':"Today's 5 wins";
+      ? (!total?(free?'Free day. He rests on purpose.':'No plan, no progress. Log today’s tasks.') : done===total?'Everything done. Day won.' : done===0?'Locked in. First task, now.' : (total-done)+' left. No excuses, only adjustments.')
+      : (!total?(free?'No tasks needed today. Enjoy it.':'Log the tasks you’ll do today.') : done===total?'All done. Nice one.' : done===0?'One task at a time.' : (total-done)+(total-done===1?' task':' tasks')+' left. You’ve got this.');
+    var tc=$('taskCount'); tc.textContent=total?done+'/'+total:(free?'Free':'0'); tc.className='count num'+(total&&done===total?' full':'');
+    $('winsHead').textContent="Today's tasks";
 
     var wonNow=false;
     if(!free && total>0 && done===total && !S.countedToday){S.streak++;S.countedToday=true;wonNow=true;}
@@ -1166,27 +1113,27 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     var nk=next?next.id:(total?'all':'none'); if(nk===lastNext && !fx.force) fx.enterCard=false; lastNext=nk;
     if(next){
       nc.className='next'+(fx.enterCard?' enter':'');
-      nc.innerHTML='<div class="eyebrow">'+(next.win?POOLS[next.slot].ico+' '+POOLS[next.slot].label+' · win '+next.n+' of 5':'Bonus task')+'</div><div class="task">'+esc(next.text)+'</div>'+
+      nc.innerHTML='<div class="eyebrow">'+'Next up \u00b7 '+(done+1)+' of '+total+'</div><div class="task">'+esc(next.text)+'</div>'+
         '<div class="row"><button class="btn btn-main" data-act="done" data-id="'+next.id+'">'+CHECK.replace('#062B1E','#1E3A8A')+' Done, next</button>'+
         '<button class="btn btn-ghost" data-act="skip" data-id="'+next.id+'">Later</button></div>';
     }else{
       nc.className='next done-all'+(fx.enterCard?' enter':'');
-      nc.innerHTML= free
-        ? '<div class="eyebrow">Friday 🌴</div><div class="task">It’s your free day. No wins needed, just enjoy it.</div>'
-        : total
-        ? '<div class="eyebrow">Day won 🏆</div><div class="task">All 5 wins done. Now go enjoy the rest of your day.</div>'
-        : '<div class="eyebrow">Nothing yet</div><div class="task">Add a task below to start.</div>';
+      nc.innerHTML= total
+        ? '<div class="eyebrow">Day won 🏆</div><div class="task">Everything you planned is done. Go enjoy the rest of your day.</div>'
+        : free
+        ? '<div class="eyebrow">Friday 🌴</div><div class="task">Free day. Add tasks only if you want to.</div>'
+        : '<div class="eyebrow">Plan your day ✍️</div><div class="task">What will you get done today? Log your tasks to start.</div>'+
+          '<div class="row"><button class="btn btn-main" data-act="planFocus">+ Add today’s tasks</button></div>';
     }
 
     var ordered=S.tasks.filter(function(t){return !t.done}).concat(S.tasks.filter(function(t){return t.done}));
     $('taskList').innerHTML=ordered.map(function(t){
       var cls='item'+(t.done?' done':'')+(fx.just===t.id?' just':'')+(fx.added===t.id?' enter-row':'');
       return '<li class="'+cls+'" data-id="'+t.id+'" style="--c:'+t.c+'"><span class="tdot"></span><button class="check" data-act="toggle" data-id="'+t.id+'" aria-label="'+(t.done?'Untick ':'Tick ')+esc(t.text)+'">'+CHECK+'</button>'+
-        '<span class="wnum" aria-hidden="true">'+(t.win?POOLS[t.slot].ico:'+')+'</span><span class="text">'+esc(t.text)+(t.win?'<span class="wcat">'+POOLS[t.slot].label+'</span>':'')+'</span>'+
-        (t.win ? (t.done?'':'<button class="x swap" data-act="swap" data-id="'+t.id+'" aria-label="Swap for a different '+POOLS[t.slot].label+' win">↻</button>')
-               : '<button class="x" data-act="del" data-id="'+t.id+'" aria-label="Delete '+esc(t.text)+'">×</button>')+'</li>';
+        '<span class="text">'+esc(t.text)+'</span><button class="x" data-act="del" data-id="'+t.id+'" aria-label="Delete '+esc(t.text)+'">×</button></li>';
     }).join('');
 
+    renderCarry();
     if(wonNow) setTimeout(rain,250);
     renderPick();
     renderUnlocks();
@@ -1303,13 +1250,20 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     }
   });
 
-  /* ---------- win swap ---------- */
+  /* ---------- plan your day ---------- */
+  function renderCarry(){
+    var have={}; S.tasks.forEach(function(t){ have[t.text.toLowerCase()]=1; });
+    var list=(S.carry||[]).filter(function(x){ return !have[x.toLowerCase()]; });
+    $('carryWrap').hidden=!list.length;
+    $('carryChips').innerHTML=list.map(function(x,i){ return '<button type="button" class="pchip" data-act="carryAdd" data-i="'+i+'">+ '+esc(x)+'</button>'; }).join('');
+    renderCarry.list=list;
+  }
   document.addEventListener('click',function(e){
-    var el=e.target.closest('[data-act="swap"]'); if(!el) return;
-    var id=el.getAttribute('data-id'), t=S.tasks.filter(function(x){return x.id===id})[0]; if(!t||!t.win) return;
-    var cur=t.text, it, tries=0;
-    do { t.k=(t.k||0)+1; it=winItem(t.slot,t.k); tries++; } while(it.t===cur && tries<10);
-    t.text=it.t; t.tag=it.tag; save(); renderToday({added:id});
+    var el=e.target.closest('[data-act="carryAdd"],[data-act="planFocus"]'); if(!el) return;
+    if(el.getAttribute('data-act')==='planFocus'){ var inp=$('taskInput'); inp.scrollIntoView({block:'center',behavior:REDUCED?'auto':'smooth'}); setTimeout(function(){ inp.focus(); },REDUCED?0:350); return; }
+    var text=(renderCarry.list||[])[+el.getAttribute('data-i')]; if(!text) return;
+    var p=centerOf(el); burst(p.x,p.y,12,5);
+    var t={id:uid(),text:text,done:false,c:nextColor()}; S.tasks.push(t); save(); renderToday({added:t.id, enterCard:true});
   });
 
   /* ---------- unlocks ---------- */
