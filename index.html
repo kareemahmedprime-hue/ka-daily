@@ -511,6 +511,37 @@ body:not(.kz):not([data-tab="today"]) .item{--c:var(--cyan)!important}
 
 #view-hustle.no-months #rsMonths,#view-hustle.no-months #rsCount,#view-hustle.no-months .rs-bar,#view-hustle.no-months .rs-foot,#view-hustle.no-months #rsChip{display:none}
 
+
+/* ===== motion layer (v3.6): feedback on every tap and change ===== */
+.nav-inner{position:relative}
+.tab-ind{position:absolute;z-index:0;top:0;bottom:0;left:0;width:calc((100% - 18px) / 4);border-radius:16px;background:var(--grad);box-shadow:0 6px 20px color-mix(in srgb,var(--violet) 45%,transparent);transform:translateX(calc(var(--ti,0) * (100% + 6px)));transition:transform .55s var(--spring),box-shadow .5s;pointer-events:none}
+.nav-inner .tab{position:relative;z-index:1}
+.nav-inner.has-ind .tab[aria-selected="true"]{background:none;box-shadow:none}
+.tab{transition:color .35s ease,transform .18s var(--spring)}
+@media (prefers-reduced-motion:no-preference){
+  .pressing{transform:scale(.94)!important;transition:transform .12s ease!important}
+  .item.pressing{transform:scale(.985)!important;background:color-mix(in srgb,var(--cyan) 8%,transparent)}
+  .tapped{animation:tapPop .45s var(--spring)}
+  @keyframes tapPop{0%{transform:scale(.92)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+  .bumped{animation:numBump .5s var(--spring)}
+  @keyframes numBump{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
+  .rv{opacity:0;transform:translateY(18px) scale(.985)}
+  .rv.in{opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
+  #kaSched ul.swap li{animation:rowIn .45s var(--spring) both}
+  #kaSched ul.swap li:nth-child(2){animation-delay:.03s}#kaSched ul.swap li:nth-child(3){animation-delay:.06s}#kaSched ul.swap li:nth-child(4){animation-delay:.09s}
+  #kaSched ul.swap li:nth-child(5){animation-delay:.12s}#kaSched ul.swap li:nth-child(6){animation-delay:.15s}#kaSched ul.swap li:nth-child(7){animation-delay:.18s}
+  #kaSched ul.swap li:nth-child(8){animation-delay:.21s}#kaSched ul.swap li:nth-child(9){animation-delay:.24s}#kaSched ul.swap li:nth-child(n+10){animation-delay:.27s}
+  #kaSched .now.bumped,#kaSched h2.bumped{animation:slideSwap .45s cubic-bezier(.22,1,.36,1)}
+  @keyframes slideSwap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .add input:focus{transform:scale(1.01);transition:transform .25s var(--spring),border-color .25s,box-shadow .25s}
+  .card{transition:box-shadow .3s,border-color .3s,transform .3s var(--spring)}
+  .lk .meter i,.bar i,.rs-bar i{transition:width .7s var(--spring)}
+  .toast.show{animation:toastIn .5s var(--spring)}
+  @keyframes toastIn{0%{transform:translate(-50%,-80px) scale(.9)}100%{transform:translate(-50%,0) scale(1)}}
+  .h-soft-glow{animation:softGlow 1.2s ease}
+  @keyframes softGlow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cyan) 45%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+}
+
 /* confetti layer */
 
 /* ===== KA KAIZEN mode ===== */
@@ -859,11 +890,11 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     </div>
   </section>
 
-  <p class="foot">KA Daily <span class="demo-tag">v3.5</span> · <button type="button" id="resetBtn">Reset everything</button></p>
+  <p class="foot">KA Daily <span class="demo-tag">v3.6</span> · <button type="button" id="resetBtn">Reset everything</button></p>
 </main>
 
 <nav class="nav" aria-label="Sections">
-  <div class="nav-inner" role="tablist">
+  <div class="nav-inner has-ind" role="tablist"><span class="tab-ind" aria-hidden="true"></span>
     <button class="tab" role="tab" id="tab-today" data-view="today" aria-selected="true">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
       Today
@@ -964,7 +995,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
         return `<li class="${c}" style="min-height:${tall}px"><span>${when}</span><div><b>${r.name === 'Fajr' ? 'Wake up' : r.name}</b>${r.note ? `<small>${r.note}</small>` : ''}</div></li>`;
       }).join('');
     };
-    btn.forEach((b, i) => b.onclick = () => { pick = i; draw(); });
+    btn.forEach((b, i) => b.onclick = () => { pick = i; draw(); const u = q('ul'); u.classList.remove('swap'); void u.offsetWidth; u.classList.add('swap'); const h = q('h2'); h.classList.remove('bumped'); void h.offsetWidth; h.classList.add('bumped'); });
     draw();
     const timer = setInterval(draw, 15000);
     document.addEventListener('visibilitychange', () => document.hidden || draw());
@@ -1801,6 +1832,8 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
       $('tab-'+n).setAttribute('aria-selected',String(n===view));
     });
     if(animate){ v.classList.remove('view-in','in-r','in-l'); void v.offsetWidth; v.classList.add(dir); }
+    var ni=document.querySelector('.nav-inner'); if(ni) ni.style.setProperty('--ti', TAB_ORDER.indexOf(view));
+    if(window.kaFX) kaFX.reveal(v, animate);
     renderDial();
     window.scrollTo(0,0);
   }
@@ -1817,6 +1850,58 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
 </script>
 <script>
 if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); }); }
+</script>
+<script>
+/* Motion layer: tap feedback, number bumps, card reveals. Skipped entirely for people who ask for less motion. */
+(function(){
+  var RM=false; try{ RM=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  function pop(el,cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  var TAP='.pchip,.preset,.mseg button,.seg button,.state,.mini-btn,.x,.copyreply,.pickme,.yt,#kaSched button,.item[data-act],.kzswitch,.btn,.add button,.fgo,.round,.freset,.tab,.foot button,.streak,.fstat';
+  var pressed=null;
+  document.addEventListener('pointerdown',function(e){
+    if(RM) return; var el=e.target.closest(TAP); if(!el||el.classList.contains('check')) return;
+    pressed=el; el.classList.add('pressing');
+  },{passive:true});
+  function release(){ if(pressed){ pressed.classList.remove('pressing'); pressed=null; } }
+  ['pointerup','pointercancel','pointerleave','scroll'].forEach(function(t){ document.addEventListener(t,release,{passive:true,capture:true}); });
+  document.addEventListener('click',function(e){
+    if(RM) return; var el=e.target.closest(TAP); if(!el||el.classList.contains('tab')) return;
+    pop(el,'tapped');
+  });
+
+  /* numbers and counters bump whenever they change */
+  var seen=new WeakMap();
+  function watchNums(){
+    document.querySelectorAll('.count,.fstat,#streakNum,#progLabel,.scr-used,#unlockCount,#fTime.bumpable').forEach(function(el){
+      if(seen.has(el)) return; seen.set(el, el.textContent);
+      new MutationObserver(function(){
+        var t=el.textContent; if(t===seen.get(el)) return; seen.set(el,t);
+        if(!RM && !document.hidden) pop(el,'bumped');
+      }).observe(el,{childList:true,characterData:true,subtree:true});
+    });
+  }
+
+  /* cards glide up into place when a tab opens, and as you scroll to them */
+  var io=('IntersectionObserver' in window)? new IntersectionObserver(function(list){
+    list.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{rootMargin:'0px 0px -6% 0px'}) : null;
+  function reveal(view, animate){
+    watchNums();
+    if(RM||!io||!view) return;
+    var kids=view.querySelectorAll(':scope > .stack > *');
+    var vh=window.innerHeight, n=0;
+    kids.forEach(function(el){
+      if(el.hidden || el.offsetParent===null && getComputedStyle(el).position!=='fixed') return;
+      el.classList.remove('in'); el.classList.add('rv');
+      var top=el.getBoundingClientRect().top;
+      el.style.setProperty('--d', (top<vh ? Math.min(n++,7)*70 : 0)+'ms');
+      io.observe(el);
+    });
+  }
+  window.kaFX={reveal:reveal,pop:pop};
+  document.addEventListener('DOMContentLoaded',watchNums);
+  setTimeout(function(){ var v=document.querySelector('.view:not([hidden])'); reveal(v,false); },60);
+})();
 </script>
 </body>
 </html>
