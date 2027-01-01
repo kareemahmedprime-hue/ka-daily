@@ -426,6 +426,7 @@ button:active{transform:scale(.93)}
 .next{padding:22px;gap:16px}
 .rule .state{padding:8px 12px}
 .foot{margin-top:8px}
+.card[hidden]{display:none}
 .card .who{gap:0;padding:4px 12px 10px}
 .card .who li{display:grid;grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:14px;padding:12px 0;align-items:baseline;line-height:1.4}
 .card .who li+li{border-top:1px solid rgba(42,58,143,.5)}
@@ -751,21 +752,13 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
         </ul>
       </div>
 
-      <div class="card" id="woCard">
-        <div class="card-head"><div><h2>20-min workout</h2><div class="when">Upper body + core</div></div><span class="count num" id="woCount">0/3 rounds</span></div>
-        <div class="wo-warm"><span class="wo-tag">Warm-up · 2 min</span>Arm circles, shoulder rolls and torso twists (30 s each), then 10 wall push-ups</div>
-        <div class="wo-tag" style="margin:4px 12px 2px">Circuit · 3 rounds · 60 s rest between rounds</div>
-        <ol class="wo-list" id="woList"></ol>
-        <div class="wo-rounds" id="woRounds"></div>
-        <div class="lk-note" style="padding:2px 12px 12px">Skip anything that hurts your leg. Add 1–2 reps each week.</div>
-      </div>
-
       <div class="card">
         <div class="card-head"><h2>My limits</h2><span class="count" id="limDay"></span></div>
         <div class="limits" id="limits"></div>
       </div>
 
-      <div class="card">
+      <!-- My rules: hidden for now (remove the hidden attribute to bring it back; rules are still saved) -->
+      <div class="card" id="rulesCard" hidden>
         <div class="card-head"><h2>My rules</h2><span class="count num" id="ruleCount"></span></div>
         <ul class="list" id="ruleList"></ul>
         <form class="add" id="addRule">
@@ -792,7 +785,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     </div>
   </section>
 
-  <p class="foot">KA Daily <span class="demo-tag">v3.1</span> · <button type="button" id="resetBtn">Reset everything</button></p>
+  <p class="foot">KA Daily <span class="demo-tag">v3.2</span> · <button type="button" id="resetBtn">Reset everything</button></p>
 </main>
 
 <nav class="nav" aria-label="Sections">
