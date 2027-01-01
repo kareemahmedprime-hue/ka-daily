@@ -74,7 +74,8 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0}
+/* every tab is at least a hair taller than the screen, so short tabs (like Hustle) scroll the same as long ones and the fixed bottom bar never jumps on iPhone */
 body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button,input{font:inherit;color:inherit}
 input{-webkit-user-select:text;user-select:text}
@@ -459,6 +460,7 @@ button:active{transform:scale(.93)}
 .next{padding:22px;gap:16px}
 .rule .state{padding:8px 12px}
 .foot{margin-top:8px}
+.app{box-sizing:border-box;min-height:calc(100vh + 1px);min-height:calc(100lvh + 1px)}
 .sleep-log{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sl{min-width:0}
 .sl input{min-width:0;max-width:100%;font-size:17px}
@@ -893,7 +895,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     </div>
   </section>
 
-  <p class="foot">KA Daily <span class="demo-tag">v3.6.1</span> · <button type="button" id="resetBtn">Reset everything</button></p>
+  <p class="foot">KA Daily <span class="demo-tag">v3.6.2</span> · <button type="button" id="resetBtn">Reset everything</button></p>
 </main>
 
 <nav class="nav" aria-label="Sections">
@@ -1827,6 +1829,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     if(['routines','focus','hustle'].indexOf(view)<0) view='today';
     var dir=TAB_ORDER.indexOf(view)>=TAB_ORDER.indexOf(curView)?'in-r':'in-l';
     curView=view;
+    window.scrollTo(0,0);
     document.body.setAttribute('data-tab',view);
     setThemeMeta();
     var v=$('view-'+view);
