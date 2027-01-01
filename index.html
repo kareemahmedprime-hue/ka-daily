@@ -482,6 +482,33 @@ body:not(.kz):not([data-tab="today"]) .item{--c:var(--cyan)!important}
 @keyframes inR{from{transform:translateX(32px);opacity:0}to{transform:none;opacity:1}}
 @keyframes inL{from{transform:translateX(-32px);opacity:0}to{transform:none;opacity:1}}
 
+/* my schedule (embedded block) */
+#kaSched.kas{--kas-title:var(--display);--kas-body:var(--body);--kas-blue:transparent;--kas-deep:color-mix(in srgb,var(--surface-2) 80%,transparent);--kas-ink:var(--bg);background:transparent;color:var(--text);padding:4px 12px 16px;font-size:15px}
+#kaSched .now{font-size:clamp(28px,8.5vw,40px);font-weight:800;font-stretch:normal;letter-spacing:-.01em;line-height:1.05}
+#kaSched .left{font-size:16px;color:var(--muted);margin:10px 0 16px}
+#kaSched .strip{border-radius:10px;height:36px}
+#kaSched .strip i{background:color-mix(in srgb,var(--cyan) 38%,transparent);border-right-color:var(--bg)}
+#kaSched .strip i.m{background:var(--pink)}
+#kaSched .strip u{background:var(--text);box-shadow:0 0 0 2px var(--bg)}
+#kaSched .next{position:static;overflow:visible;display:block;background:none;box-shadow:none;border-radius:0;padding:0;animation:none;color:var(--muted);margin:12px 0 20px;font-size:14px}
+#kaSched .days{padding:0;gap:6px}
+#kaSched button{height:44px;font-size:13px;border-radius:12px}
+#kaSched button[aria-pressed=true]{background:var(--grad);color:#fff}
+#kaSched h2{display:block;text-transform:none;letter-spacing:-.01em;color:var(--text);font-size:20px;font-weight:800;margin:22px 0 12px}
+#kaSched h2::before{display:none}
+#kaSched ul{gap:8px}
+#kaSched li{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px;border:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+#kaSched li span,#kaSched li small{color:var(--muted)}
+#kaSched li b{font-size:16px}
+#kaSched li.m{background:var(--pink);color:var(--deep);border-color:transparent}
+#kaSched li.m span,#kaSched li.m small{color:color-mix(in srgb,var(--deep) 80%,transparent)}
+#kaSched li.m b{font-size:20px;font-weight:800;font-stretch:normal}
+#kaSched li.past{background:none;box-shadow:none;border:1px dashed color-mix(in srgb,var(--line) 80%,transparent);opacity:.7}
+#kaSched li.past.m{color:var(--text)}
+#kaSched li.on{outline:2px solid var(--cyan);outline-offset:2px}
+#kaSched .save{color:var(--muted);font-size:14px;line-height:1.5}
+#kaSched .save b{color:var(--text)}
+
 /* confetti layer */
 
 /* ===== KA KAIZEN mode ===== */
@@ -784,6 +811,11 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
         </ul>
       </div>
 
+      <div class="card" id="schedCard">
+        <div class="card-head"><div><h2>My schedule</h2><div class="when">Live: what's on now and what's next</div></div></div>
+        <div id="kaSched"></div>
+      </div>
+
       <div class="card">
         <div class="card-head"><div><h2>Who I am</h2><div class="when">Kareem · always on, even when nobody's watching</div></div></div>
         <ul class="list who">
@@ -831,7 +863,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     </div>
   </section>
 
-  <p class="foot">KA Daily <span class="demo-tag">v3.3</span> · <button type="button" id="resetBtn">Reset everything</button></p>
+  <p class="foot">KA Daily <span class="demo-tag">v3.4</span> · <button type="button" id="resetBtn">Reset everything</button></p>
 </main>
 
 <nav class="nav" aria-label="Sections">
@@ -856,6 +888,95 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
 </nav>
 <button type="button" class="mini" id="fMini" data-act="fopen" hidden><span class="live"></span><span id="fMiniLabel">Focus</span><span class="num" id="fMiniTime">25:00</span></button>
 
+<script>
+/* Kareem's schedule: one self-contained block.
+   Embedded in KA Daily's Routines tab; mounted into #kaSched after the app starts.
+   Theme: set --kas-title, --kas-body, --kas-blue, --kas-deep, --kas-ink on any parent to match the host app. */
+(() => {
+  // [start, end, name, note, main] in 24-hour time. null start = no fixed time.
+  const fajr = [null, null, 'Fajr', 'Pray, stretch, no phone'];
+  const night = [['21:00', '21:30', 'Phone away'], ['21:30', '24:00', 'Sleep']];
+  const school = [fajr,
+    ['5:30', '6:30', 'Breakfast, get ready'], ['6:30', '7:30', 'Travel to school'], ['7:30', '14:20', 'School'],
+    ['14:20', '15:15', 'Travel home'], ['15:15', '16:00', 'Lunch, rest'], ['16:00', '16:30', 'KA Designs', 'One task, 30 minutes', 1],
+    ['16:30', '17:15', 'Schoolwork'], ['17:15', '17:30', 'Maghrib, short break'], ['17:30', '18:15', 'Workout'],
+    ['18:15', '19:45', 'Gaming, friends'], ['19:45', '21:00', 'Dinner, family', "Pick tomorrow's task"], ...night];
+  const friday = [[null, null, 'Fajr', 'Pray'], [null, null, 'Free day', 'No tasks'], ['20:00', '20:10', 'Weekly check-in', 'Look back, plan next week'], ...night];
+  const saturday = [fajr, ['11:00', '12:00', 'KA Designs', 'Longer session, 1 hour', 1], ['16:15', '17:00', 'Workout'], [null, null, 'Free time', 'The rest of the day'], ...night];
+  const week = [school, school, school, school, school, friday, saturday];
+  const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const UTC_OFFSET_MIN = 180; // Riyadh
+
+  const css = `
+.kas{--t:var(--kas-title,'Archivo',system-ui,sans-serif);--b:var(--kas-body,'Archivo',system-ui,sans-serif);--blue:var(--kas-blue,#1a4bff);--deep:var(--kas-deep,#0c2fc4);--ink:var(--kas-ink,#071a6b);background:var(--blue);color:#fff;font:500 16px/1.4 var(--b);padding:22px 16px 32px}
+.kas *{box-sizing:border-box;min-width:0;margin:0}
+.kas>div{max-width:600px;margin:auto}
+.kas .now{font:900 clamp(40px,13vw,68px)/.95 var(--t);font-stretch:118%;letter-spacing:-.02em;text-wrap:balance}
+.kas .left{font-size:18px;margin:12px 0 18px}
+.kas .strip{position:relative;height:44px;border-radius:12px;background:var(--deep);overflow:hidden}
+.kas .strip i{position:absolute;top:0;bottom:0;background:#6f93ff;border-right:2px solid var(--deep)}
+.kas .strip i.m{background:#fff}.kas .strip u{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ink);box-shadow:0 0 0 2px #fff}
+.kas .next{margin:12px 0 26px;color:#e3eaff}
+.kas .days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.kas button{font:700 14px var(--b);height:48px;padding:0;border:0;border-radius:12px;background:var(--deep);color:#fff;cursor:pointer}
+.kas button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.kas button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.kas h2{font:900 26px/1.05 var(--t);font-stretch:118%;margin:24px 0 12px}
+.kas ul{list-style:none;padding:0;display:grid;gap:5px}
+.kas li{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:start;background:var(--deep);border-radius:12px;padding:14px}
+.kas li span{font-variant-numeric:tabular-nums;color:#dbe4ff}
+.kas li b{display:block;font-weight:700;font-size:17px;line-height:1.3}
+.kas li small{font-size:14px;color:#dbe4ff}
+.kas li.m{background:#fff;color:var(--ink)}.kas li.m span,.kas li.m small{color:#2c429c}
+.kas li.m b{font:900 24px/1.05 var(--t);font-stretch:118%;margin-bottom:4px}
+.kas li.past{background:none;box-shadow:inset 0 0 0 1px #6f93ff}
+.kas li.past.m{color:#fff}.kas li.past.m span,.kas li.past.m small{color:#dbe4ff}
+.kas li.on{outline:3px solid #fff;outline-offset:2px;margin:4px 0}
+.kas .save{margin-top:22px;color:#e3eaff}.kas .save b{color:#fff}`;
+
+  const min = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
+  const days = week.map(d => d.map(([a, b, name, note, main]) => ({ a: a && min(a), b: b && min(b), name, note, main })));
+  const short = m => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`;
+  const full = m => `${short(m)} ${m % 1440 < 720 ? 'AM' : 'PM'}`;
+  const span = n => [n >= 60 && `${Math.floor(n / 60)} h`, n % 60 && `${n % 60} min`].filter(Boolean).join(' ');
+  const clock = () => { const d = new Date(Date.now() + UTC_OFFSET_MIN * 6e4); return { day: d.getUTCDay(), t: d.getUTCHours() * 60 + d.getUTCMinutes() }; };
+  const LO = 300, HI = 1290, pct = m => (Math.min(HI, Math.max(LO, m)) - LO) / (HI - LO) * 100;
+
+  function mount(target) {
+    const el = typeof target === 'string' ? document.querySelector(target) : target;
+    if (!document.getElementById('kas-css')) document.head.append(Object.assign(document.createElement('style'), { id: 'kas-css', textContent: css }));
+    el.classList.add('kas');
+    el.innerHTML = `<div><p class="now"></p><p class="left"></p><div class="strip" aria-hidden="true"></div><p class="next"></p>
+<div class="days">${names.map(n => `<button type="button" aria-label="${n}">${n.slice(0, 3)}</button>`).join('')}</div>
+<h2></h2><ul></ul><p class="save"><b>If the day falls apart:</b> do your 30-minute task, some movement, and sleep on time. Pray on time and move the blocks around it.</p></div>`;
+    const q = s => el.querySelector(s), btn = [...el.querySelectorAll('button')];
+    let pick = null;
+    const draw = () => {
+      const { day, t } = clock(), view = pick ?? day, timed = days[day].filter(r => r.a != null);
+      const cur = timed.find(r => t >= r.a && t < r.b), nxt = timed.find(r => r.a > t);
+      const end = cur ? cur.b : nxt.a, asleep = cur?.name === 'Sleep' || t < LO;
+      q('.now').textContent = asleep ? 'Sleep' : cur ? cur.name : t < 330 && day < 5 ? 'Fajr' : 'Free time';
+      q('.left').textContent = asleep ? 'Good night. Up at Fajr.' : `${span(end - t)} left, until ${full(end)}`;
+      q('.next').textContent = asleep || !nxt ? 'Next: Fajr' : `Next: ${nxt.name} at ${full(nxt.a)}`;
+      q('.strip').innerHTML = timed.filter(r => r.a < HI).map(r => `<i class="${r.main ? 'm' : ''}" style="left:${pct(r.a)}%;width:${pct(r.b) - pct(r.a)}%"></i>`).join('') + `<u style="left:${pct(t)}%"></u>`;
+      btn.forEach((b, i) => b.setAttribute('aria-pressed', i === view));
+      q('h2').textContent = names[view] + (view === day ? ', today' : '');
+      q('ul').innerHTML = days[view].map(r => {
+        const now = view === day, c = [r.main && 'm', now && r === cur && 'on', now && r.b != null && r.b <= t && 'past'].filter(Boolean).join(' ');
+        const when = r.a == null ? (r.name === 'Fajr' ? 'Fajr' : 'Any time') : r.name === 'Sleep' ? full(r.a) : `${short(r.a)}-${short(r.b)}`;
+        const tall = r.a == null || r.name === 'Sleep' ? 0 : Math.min(120, 44 + (r.b - r.a) * .25);
+        return `<li class="${c}" style="min-height:${tall}px"><span>${when}</span><div><b>${r.name === 'Fajr' ? 'Wake up' : r.name}</b>${r.note ? `<small>${r.note}</small>` : ''}</div></li>`;
+      }).join('');
+    };
+    btn.forEach((b, i) => b.onclick = () => { pick = i; draw(); });
+    draw();
+    const timer = setInterval(draw, 15000);
+    document.addEventListener('visibilitychange', () => document.hidden || draw());
+    return { unmount() { clearInterval(timer); el.replaceChildren(); } };
+  }
+  window.KASchedule = { mount, days };
+})();
+</script>
 <script>
 (function(){
   var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -1690,7 +1811,8 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
   });
   window.addEventListener('hashchange',function(){ show(location.hash.slice(1),true); });
 
-  applyMood(); renderToday({enterCard:true}); renderRoutines(); renderFocus(); renderHustle(); show(location.hash.slice(1),false);
+  applyMood(); renderToday({enterCard:true}); renderRoutines(); renderFocus(); renderHustle(); try{ KASchedule.mount('#kaSched'); }catch(e){}
+  show(location.hash.slice(1),false);
   setTimeout(function(){ document.body.classList.remove('notrans'); },80);
   if(F.running){ if(fLeft()<=0) fComplete(true); else loop(); }
 })();
