@@ -509,6 +509,8 @@ body:not(.kz):not([data-tab="today"]) .item{--c:var(--cyan)!important}
 #kaSched .save{color:var(--muted);font-size:14px;line-height:1.5}
 #kaSched .save b{color:var(--text)}
 
+#view-hustle.no-months #rsMonths,#view-hustle.no-months #rsCount,#view-hustle.no-months .rs-bar,#view-hustle.no-months .rs-foot,#view-hustle.no-months #rsChip{display:none}
+
 /* confetti layer */
 
 /* ===== KA KAIZEN mode ===== */
@@ -750,7 +752,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
   </section>
 
   <!-- THE HUSTLE: ROAD TO SUMMER -->
-  <section class="view" id="view-hustle" aria-labelledby="hTitle" hidden>
+  <section class="view no-months" id="view-hustle" aria-labelledby="hTitle" hidden>
     <div class="stack">
       <div class="top">
         <div>
@@ -767,6 +769,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
         <div class="rs-foot"><span class="lk-note" id="rsNote">One month at a time.</span><span class="lk-note num">~5,500 SAR</span></div>
       </div>
 
+      <!-- Monthly goal checklists: hidden for now; remove "no-months" on #view-hustle to bring them back -->
       <div id="rsMonths"></div>
 
       <div class="card">
@@ -853,17 +856,10 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
         <ul class="list meals" id="mealList"></ul>
       </div>
 
-      <div class="card">
-        <div class="card-head"><h2>Weekly schedule</h2><span class="count" id="selDayName"></span></div>
-        <div class="days" id="days"></div>
-        <div id="dayBlocks"></div>
-      </div>
-
-      <div class="routines" id="routines"></div>
     </div>
   </section>
 
-  <p class="foot">KA Daily <span class="demo-tag">v3.4</span> · <button type="button" id="resetBtn">Reset everything</button></p>
+  <p class="foot">KA Daily <span class="demo-tag">v3.5</span> · <button type="button" id="resetBtn">Reset everything</button></p>
 </main>
 
 <nav class="nav" aria-label="Sections">
@@ -1315,6 +1311,7 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
         '<button class="state'+(fx.rule===r.id?' bump':'')+'" data-act="rule" data-id="'+r.id+'" aria-label="'+esc(r.text)+': '+(r.state||'not marked')+'. Tap to change">'+label+'</button></li>';
     }).join('');
 
+    if($('days')){
     $('days').innerHTML=DAYS.map(function(d,i){
       var pips=SCHEDULE[i].map(function(b){return '<i class="'+b.kind+'"></i>'}).join('');
       return '<button class="day'+(i===todayIdx?' today':'')+(i===S.selDay?' sel':'')+'" data-act="day" data-i="'+i+'" aria-pressed="'+(i===S.selDay)+'">'+d+'<span class="pips">'+pips+'</span></button>';
@@ -1324,8 +1321,9 @@ body.kz .ring svg,body.kz .bar i{filter:none;box-shadow:none}
     $('dayBlocks').innerHTML=b.length? b.map(function(x){
       return '<div class="block '+x.kind+'"><div class="time">'+esc(x.time)+'</div><div><div class="title">'+esc(x.title)+'</div><div class="detail">'+esc(x.detail)+'</div></div></div>';
     }).join('') : '<div class="empty">No fixed plans today. Just your own tasks.</div>';
+    }
 
-    $('routines').innerHTML=S.routines.map(function(r,ri){
+    if($('routines')) $('routines').innerHTML=S.routines.map(function(r,ri){
       var d=r.items.filter(function(i){return i.done}).length;
       return '<div class="card"><div class="card-head"><div><h2>'+esc(r.name)+'</h2>'+(r.when?'<div class="when">'+esc(r.when)+'</div>':'')+'</div><span class="count num'+(d===r.items.length?' full':'')+'" id="rc'+ri+'">'+d+'/'+r.items.length+'</span></div><ul class="list">'+
         r.items.map(function(it,ii){
